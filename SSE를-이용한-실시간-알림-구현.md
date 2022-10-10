@@ -16,6 +16,7 @@ https://techblog.woowahan.com/2664
 위 블로그 글을 기반으로 저의 문제에 대입해 보았고, 처음에 생각했던 것은 SseEmitter가 closing 되지 않아 DB thread를 붙잡고 놓아주지 않아 발생하는 문제라고 생각했습니다.
 
 하지만 Front에서 Emiiter closing은 이미 되고 있었고 블로그 가이드를 따라 max-pool-size를 늘려봤음에도 문제는 해결되지 않았습니다.
+
 ![image](https://user-images.githubusercontent.com/86644517/194813420-acff20c7-2d48-42ed-a232-a13c7c145e0d.png)
 
 다른 해결 방법을 찾고자 코드를 살펴보다 보니, 구독을 하기 위해 SSE를 처음 Connect 시킬 때, 로그아웃 하기 전까지 Connection이 유지되고 있는 것을 발견했습니다.
