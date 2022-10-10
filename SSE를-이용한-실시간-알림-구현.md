@@ -28,9 +28,11 @@ https://techblog.woowahan.com/2664
 보이는 바와 같이 subscribe 로직에 DB관련 코드들이 들어있었고, subscribe는 closing되지 않으니 여기서 DB를 호출해서 thread가 부족한건가? 라는 생각에 DB와 관련된 로직을 분리시킨 후 작동시켜보았습니다.
 
 - DB event와 분리된 Connection 
+
 ![image](https://user-images.githubusercontent.com/86644517/194814696-78dc875b-3834-46cd-a1cc-e153b5c8b24f.png)
 
 - 분리된 DB 로직
+
 ![image](https://user-images.githubusercontent.com/86644517/194814723-323cc75d-70ff-4ea7-af01-dfa9b11fc597.png)
 
 정상적으로 동작 하는것을 확인할 수 있었습니다.
